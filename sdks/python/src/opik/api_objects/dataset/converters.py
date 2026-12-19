@@ -53,7 +53,8 @@ def stream_from_jsonl_file(
     A malformed line therefore surfaces partway through the file rather than before the
     first item is produced; that is the trade for not loading the whole file.
     """
-    with open(file_path, "r", encoding="utf-8") as file:
+    # "utf-8-sig" also reads files that start with a BOM (Excel and Windows tools write one)
+    with open(file_path, "r", encoding="utf-8-sig") as file:
         for line in file:
             json_object = line.strip()
             if json_object:  # Skip empty lines

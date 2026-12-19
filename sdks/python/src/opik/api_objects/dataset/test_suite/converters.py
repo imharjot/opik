@@ -210,7 +210,8 @@ def from_jsonl_file(
 ) -> List[suite_types.TestSuiteItem]:
     """Read a JSONL file into a list of TestSuiteItem dicts."""
     raw_items: List[Dict[str, Any]] = []
-    with open(file_path, "r", encoding="utf-8") as file:
+    # "utf-8-sig" also reads files that start with a BOM (Excel and Windows tools write one)
+    with open(file_path, "r", encoding="utf-8-sig") as file:
         for line in file:
             line = line.strip()
             if line:

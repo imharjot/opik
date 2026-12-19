@@ -415,6 +415,15 @@ def test_from_jsonl_file__happyflow():
         os.unlink(path)
 
 
+def test_from_jsonl_file__utf8_bom__read(tmp_path):
+    path = tmp_path / "items.jsonl"
+    path.write_bytes(b'\xef\xbb\xbf{"data": {"question": "Q1"}}\n')
+
+    assert converters.from_jsonl_file(str(path), {}, []) == [
+        {"data": {"question": "Q1"}}
+    ]
+
+
 def test_from_jsonl_file__empty_lines__skipped():
     jsonl_content = '{"data": {"question": "Q1"}}\n\n{"data": {"question": "Q2"}}\n\n'
     with tempfile.NamedTemporaryFile(mode="w", delete=False) as f:
